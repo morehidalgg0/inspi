@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { Payment, WebhookSignatureValidator, InvalidWebhookSignatureError } from 'mercadopago';
-import { EBOOK, createMpClient, getWebhookSecret } from '../../../lib/mercadopago';
+import { EBOOK, createMpClient, getSiteUrl, getWebhookSecret } from '../../../lib/mercadopago';
 import { sendEbookEmail } from '../../../lib/ebook-delivery';
+import { sendCapiPurchase } from '../../../lib/meta-capi';
 
 type MpNotification = {
   id?: number | string;
@@ -106,6 +107,18 @@ export async function POST(request: Request) {
         // quedarse sin ebook por un error pasajero de Resend.
         return NextResponse.json({ error: 'No se pudo entregar el ebook' }, { status: 500 });
       }
+
+      // Si MP reintenta, Meta deduplica por el id del pago.
+      await sendCapiPurchase({
+        paymentId: payment.id ?? paymentId,
+        email,
+        siteUrl: getSiteUrl(request),
+        approvedAt: payment.date_approved,
+        fbp: payment.metadata?.meta_fbp,
+        fbc: payment.metadata?.meta_fbc,
+        clientIp: payment.metadata?.meta_client_ip,
+        userAgent: payment.metadata?.meta_user_agent,
+      });
     }
 
     return NextResponse.json({ received: true, status: payment.status });

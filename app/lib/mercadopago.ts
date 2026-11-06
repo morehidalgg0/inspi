@@ -1,4 +1,4 @@
-import { MercadoPagoConfig } from 'mercadopago';
+import { MercadoPagoConfig, Payment } from 'mercadopago';
 import { PRODUCT } from './product';
 
 /**
@@ -81,6 +81,27 @@ export function getTestPayerEmail(): string | undefined {
  */
 export function createMpClient(): MercadoPagoConfig {
   return new MercadoPagoConfig({ accessToken: getAccessToken() });
+}
+
+/**
+ * Confirma contra Mercado Pago que un payment_id recibido por URL es un pago
+ * aprobado de este producto. El parametro lo puede escribir cualquiera, asi que
+ * no alcanza con que venga en la URL.
+ *
+ * Ante un error de la API devuelve false: el webhook igual registra la compra.
+ */
+export async function isApprovedPayment(paymentId: string | null): Promise<boolean> {
+  if (!paymentId || !/^\d+$/.test(paymentId)) return false;
+
+  try {
+    const payment = await new Payment(createMpClient()).get({ id: Number(paymentId) });
+
+    return payment.status === 'approved' && payment.transaction_amount === EBOOK.unitPrice;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Error desconocido';
+    console.warn(`[MP] No se pudo verificar el pago ${paymentId}: ${message}`);
+    return false;
+  }
 }
 
 /**

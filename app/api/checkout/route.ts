@@ -10,6 +10,15 @@ import {
   isSandboxToken,
 } from '../../lib/mercadopago';
 
+function getCookie(request: Request, name: string): string | undefined {
+  return request.headers
+    .get('cookie')
+    ?.split(';')
+    .map((cookie) => cookie.trim())
+    .find((cookie) => cookie.startsWith(`${name}=`))
+    ?.slice(name.length + 1);
+}
+
 export async function POST(request: Request) {
   try {
     const siteUrl = getSiteUrl(request);
@@ -57,7 +66,15 @@ export async function POST(request: Request) {
         // MercadoPago ignora payer.email si el comprador esta logueado y usa el
         // de su cuenta. Guardamos el email ingresado en la landing aca porque
         // metadata si se copia tal cual al pago, y el webhook lo prioriza.
-        metadata: { delivery_email: customerEmail },
+        // Los meta_* son del navegador del comprador: el webhook los necesita
+        // para que Meta pueda atribuir la compra al anuncio.
+        metadata: {
+          delivery_email: customerEmail,
+          meta_fbp: getCookie(request, '_fbp'),
+          meta_fbc: getCookie(request, '_fbc'),
+          meta_client_ip: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim(),
+          meta_user_agent: request.headers.get('user-agent') ?? undefined,
+        },
         notification_url: `${siteUrl}/api/webhooks/mercadopago`,
         external_reference: externalReference,
         statement_descriptor: EBOOK.statementDescriptor,

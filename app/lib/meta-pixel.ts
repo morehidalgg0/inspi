@@ -33,6 +33,10 @@ function fbq(...args: unknown[]) {
   window.fbq(...args);
 }
 
+export function trackViewContent() {
+  fbq("track", "ViewContent", META_PRODUCT);
+}
+
 export function trackInitiateCheckout() {
   fbq("track", "InitiateCheckout", {
     value: META_PRODUCT.value,

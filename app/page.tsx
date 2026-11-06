@@ -1,7 +1,7 @@
 "use client";
 import Link from 'next/link';
-import { useState } from 'react';
-import { flushPixel, trackInitiateCheckout } from './lib/meta-pixel';
+import { useState, useEffect } from 'react';
+import { flushPixel, trackInitiateCheckout, trackViewContent } from './lib/meta-pixel';
 import { PRODUCT, formatPrice } from './lib/product';
 
 /** Mensajes de compradores del ebook, textuales, publicados con su permiso. */
@@ -52,6 +52,11 @@ export default function Home() {
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState('');
   const [email, setEmail] = useState('');
+
+  // ViewContent en cada visita a la landing: Meta lo usa para aprender quién mira el producto.
+  useEffect(() => {
+    trackViewContent();
+  }, []);
 
   const handleCheckout = async () => {
     setCheckoutError('');
