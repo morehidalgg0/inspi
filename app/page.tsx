@@ -68,16 +68,16 @@ export default function Home() {
            style={{ background: 'radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(255,255,255,0) 60%)' }}>
       </div>
 
-      <main className="pt-12 lg:pt-20 pb-20 px-6 max-w-5xl mx-auto z-10 relative">
+      <main className="pt-6 lg:pt-10 pb-20 px-6 max-w-5xl mx-auto z-10 relative">
         
         {/* HERO SECTION */}
         <section className="flex flex-col items-center text-center mb-24">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-50 text-sm font-semibold text-blue-700 mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-50 text-sm font-semibold text-blue-700 mb-6">
             <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
             DE LA IDEA A LOS INGRESOS
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 leading-[1.1]"
+          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-8 leading-[1.1]"
               style={{ background: 'linear-gradient(180deg, #0F172A 0%, #475569 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             Convertí una idea en tu propio <br className="hidden md:block" /> 
             <span style={{ background: 'linear-gradient(to right, #3b82f6, #8b5cf6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
@@ -85,11 +85,11 @@ export default function Home() {
             </span> y aprendé a venderlo
           </h1>
           
-          <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-8 font-light leading-relaxed">
+          <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-12 font-light leading-relaxed">
             Un sistema paso a paso para crear tu primer producto digital, publicarlo y <strong className="text-slate-900 font-medium">comenzar a generar ingresos</strong> con él.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 w-full max-w-3xl text-sm font-medium text-slate-700">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-14 w-full max-w-3xl text-sm font-medium text-slate-700">
             <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-4 flex items-center justify-center gap-2">
               <i className="fa-solid fa-check text-green-500"></i> No necesitás ser experto en tecnología.
             </div>
@@ -101,10 +101,10 @@ export default function Home() {
             </div>
           </div>
 
-          <p className="text-xl font-medium text-slate-900 mb-8">Solo necesitás una idea y saber cómo transformarla en algo que otras personas quieran comprar.</p>
+          <p className="text-xl font-medium text-slate-900 mb-16">Solo necesitás una idea y saber cómo transformarla en algo que otras personas quieran comprar.</p>
           
           {/* Main Book Mockup */}
-          <div className="relative mb-12 group w-full max-w-4xl mx-auto flex justify-center">
+          <div className="relative mb-16 group w-full max-w-4xl mx-auto flex justify-center">
             <div className="absolute inset-0 bg-gradient-to-r from-blue-400/25 to-purple-400/25 blur-[80px] rounded-full"></div>
             <img src="/hero_bundle.webp" alt="Pack Completo Ebook + Bonos" className="relative z-10 w-full drop-shadow-[0_20px_40px_rgba(15,23,42,0.18)] transition-transform duration-700 hover:scale-105" />
           </div>
