@@ -161,6 +161,18 @@ export default function Home() {
             <p className="text-lg md:text-xl text-slate-700 leading-relaxed">
               ¡Si respondiste «sí» a cualquiera de estas preguntas, tengo excelentes noticias para vos! Estás a punto de descubrir <strong className="text-slate-900 font-bold">LA SOLUCIÓN MÁS SIMPLE Y PRÁCTICA PARA VENDER TODOS LOS DÍAS Y OBTENER LOS SIGUIENTES RESULTADOS.</strong> ⬇️
             </p>
+
+            <img
+              src="/resultados.webp"
+              alt="Capturas de ventas: panel de ventas y notificaciones de pagos"
+              width={2453}
+              height={950}
+              loading="lazy"
+              className="w-full h-auto mt-10 drop-shadow-[0_20px_40px_rgba(15,23,42,0.15)]"
+            />
+            <p className="text-xs text-slate-500 mt-4">
+              Los resultados dependen de cada persona.
+            </p>
           </div>
 
           <Link href="#pricing" className="bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 hover:scale-105 transition-all px-10 py-5 rounded-full font-bold tracking-wide text-lg shadow-[0_0_30px_rgba(59,130,246,0.3)] w-full sm:w-auto">
