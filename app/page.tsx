@@ -68,27 +68,7 @@ export default function Home() {
            style={{ background: 'radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(255,255,255,0) 60%)' }}>
       </div>
 
-      {/* NAVBAR */}
-      <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-white/80 border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 font-bold text-lg tracking-tight">
-            <div className="w-6 h-6 bg-gradient-to-br from-pink-400 to-pink-600 rounded flex items-center justify-center text-white text-xs">
-              <i className="fa-solid fa-bolt"></i>
-            </div>
-            De la Idea a los Ingresos
-          </div>
-          <div className="hidden md:flex items-center gap-6 text-sm text-slate-600 font-medium">
-            <Link href="#modulos" className="hover:text-slate-900 transition">Temario</Link>
-            <Link href="#bonos" className="hover:text-slate-900 transition">Bonos Gratis</Link>
-            <Link href="#faq" className="hover:text-slate-900 transition">FAQ</Link>
-          </div>
-          <Link href="#pricing" className="bg-slate-900 text-white text-sm font-bold px-5 py-2 rounded-full hover:bg-slate-700 transition shadow-sm">
-            Comprar Ahora
-          </Link>
-        </div>
-      </nav>
-
-      <main className="pt-24 lg:pt-32 pb-20 px-6 max-w-5xl mx-auto z-10 relative">
+      <main className="pt-12 lg:pt-20 pb-20 px-6 max-w-5xl mx-auto z-10 relative">
         
         {/* HERO SECTION */}
         <section className="flex flex-col items-center text-center mb-24">
@@ -121,7 +101,7 @@ export default function Home() {
             </div>
           </div>
 
-          <p className="text-xl font-medium text-slate-900 mb-8">Solo necesitás una idea y saber cómo transformarla en algo que otras personas <span className="text-blue-600 underline decoration-wavy underline-offset-4">quieran comprar</span>.</p>
+          <p className="text-xl font-medium text-slate-900 mb-8">Solo necesitás una idea y saber cómo transformarla en algo que otras personas quieran comprar.</p>
           
           {/* Main Book Mockup */}
           <div className="relative mb-12 group w-full max-w-4xl mx-auto flex justify-center">
@@ -132,6 +112,39 @@ export default function Home() {
           <Link href="#pricing" className="bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 hover:scale-105 transition-all px-10 py-5 rounded-full font-bold tracking-wide text-lg shadow-[0_0_30px_rgba(59,130,246,0.3)] w-full sm:w-auto">
             QUIERO CREAR MI PRODUCTO DIGITAL
           </Link>
+        </section>
+
+        {/* PAIN POINTS */}
+        <section className="py-20 border-t border-slate-200">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-slate-900">
+              ¿Y SI ESO QUE SABÉS PUDIERA CONVERTIRSE EN INGRESOS?
+            </h2>
+            <p className="text-slate-600 text-lg max-w-2xl mx-auto">
+              Quizás tenés conocimientos, experiencia, una habilidad o simplemente una idea que hace tiempo querés desarrollar. Pero no sabés:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-4 bg-white shadow-sm p-8 rounded-2xl border border-slate-200">
+              {['Por dónde empezar.', 'Qué producto crear.', 'Cómo estructurarlo.', 'Cómo diseñarlo.', 'Cómo venderlo.', 'Cómo conseguir compradores.', 'Cómo automatizar el proceso.'].map((punto, i) => (
+                <div key={i} className="flex items-center gap-4 text-slate-700 font-medium text-lg">
+                  <div className="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                    <i className="fa-solid fa-xmark text-red-500"></i>
+                  </div>
+                  {punto}
+                </div>
+              ))}
+            </div>
+            <div className="text-center md:text-left">
+              <h3 className="text-3xl font-bold text-slate-900 mb-6 leading-tight">
+                <span className="text-blue-600">De la Idea a los Ingresos</span> fue creado para mostrarte el proceso completo, paso a paso.
+              </h3>
+              <p className="text-slate-600 text-lg leading-relaxed">
+                Desde encontrar una idea hasta crear, publicar y comenzar a vender tu propio producto digital.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* TESTIMONIOS */}
@@ -173,39 +186,6 @@ export default function Home() {
             <Link href="#pricing" className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 transition-all px-8 py-4 rounded-full font-bold tracking-wide shadow-[0_0_30px_rgba(59,130,246,0.3)]">
               QUIERO EL PACK POR ${formatPrice(PRODUCT.unitPrice)} ARS
             </Link>
-          </div>
-        </section>
-
-        {/* PAIN POINTS */}
-        <section className="py-20 border-t border-slate-200">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-slate-900">
-              ¿Y SI ESO QUE SABÉS PUDIERA CONVERTIRSE EN INGRESOS?
-            </h2>
-            <p className="text-slate-600 text-lg max-w-2xl mx-auto">
-              Quizás tenés conocimientos, experiencia, una habilidad o simplemente una idea que hace tiempo querés desarrollar. Pero no sabés:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-4 bg-white shadow-sm p-8 rounded-2xl border border-slate-200">
-              {['Por dónde empezar.', 'Qué producto crear.', 'Cómo estructurarlo.', 'Cómo diseñarlo.', 'Cómo venderlo.', 'Cómo conseguir compradores.', 'Cómo automatizar el proceso.'].map((punto, i) => (
-                <div key={i} className="flex items-center gap-4 text-slate-700 font-medium text-lg">
-                  <div className="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center shrink-0">
-                    <i className="fa-solid fa-xmark text-red-500"></i>
-                  </div>
-                  {punto}
-                </div>
-              ))}
-            </div>
-            <div className="text-center md:text-left">
-              <h3 className="text-3xl font-bold text-slate-900 mb-6 leading-tight">
-                <span className="text-blue-600">De la Idea a los Ingresos</span> fue creado para mostrarte el proceso completo, paso a paso.
-              </h3>
-              <p className="text-slate-600 text-lg leading-relaxed">
-                Desde encontrar una idea hasta crear, publicar y comenzar a vender tu propio producto digital.
-              </p>
-            </div>
           </div>
         </section>
 
