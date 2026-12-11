@@ -24,15 +24,15 @@ const TESTIMONIALS = [
 const IDENTIFICATION_QUESTIONS = [
   {
     text: '¿Tenés un ebook o querés crear uno, pero no sabés cómo venderlo ni por dónde empezar?',
-    card: 'bg-gradient-to-r from-pink-50 to-white border-pink-200 border-l-pink-500',
-    icon: 'bg-pink-500',
-    accent: 'text-pink-700',
+    card: 'bg-gradient-to-r from-blue-50 to-white border-blue-200 border-l-blue-500',
+    icon: 'bg-blue-500',
+    accent: 'text-blue-700',
   },
   {
     text: '¿Estás cansada/o de ver cursos que te dan vueltas y querés una guía práctica, clara y directa que puedas aplicar hoy mismo?',
-    card: 'bg-gradient-to-r from-purple-50 to-white border-purple-200 border-l-purple-500',
-    icon: 'bg-purple-500',
-    accent: 'text-purple-700',
+    card: 'bg-gradient-to-r from-blue-50 to-white border-blue-200 border-l-blue-500',
+    icon: 'bg-blue-500',
+    accent: 'text-blue-700',
   },
   {
     text: '¿Te agota la sensación de que, a pesar de todos tus esfuerzos, no estás viviendo la vida que soñabas para vos?',
@@ -42,9 +42,9 @@ const IDENTIFICATION_QUESTIONS = [
   },
   {
     text: '¿Querés lanzar tu tienda digital, automatizar tus ventas y vender tu ebook 24/7 sin depender de Instagram o WhatsApp?',
-    card: 'bg-gradient-to-r from-emerald-50 to-white border-emerald-200 border-l-emerald-500',
-    icon: 'bg-emerald-500',
-    accent: 'text-emerald-700',
+    card: 'bg-gradient-to-r from-blue-50 to-white border-blue-200 border-l-blue-500',
+    icon: 'bg-blue-500',
+    accent: 'text-blue-700',
   },
 ];
 
@@ -137,44 +137,6 @@ export default function Home() {
             <img src="/hero_bundle.webp" alt="Pack Completo Ebook + Bonos" className="relative z-10 w-full drop-shadow-[0_20px_40px_rgba(15,23,42,0.18)] transition-transform duration-700 hover:scale-105" />
           </div>
 
-          {/* IDENTIFICACIÓN */}
-          <div className="w-full max-w-3xl mx-auto mb-16">
-            <p className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-10">
-              🚀 Con IA, automatización y plantillas listas, <span className="text-blue-600">VAS A CONSTRUIR</span> tu primer negocio digital desde cero y comenzar a ganar como lo hacen los expertos.
-            </p>
-
-            <ul className="space-y-4 mb-10 text-left">
-              {IDENTIFICATION_QUESTIONS.map((q) => {
-                // Separa la primera frase (hasta la coma) para resaltarla en color.
-                const cut = q.text.indexOf(',');
-                const lead = cut > 0 ? q.text.slice(0, cut + 1) : q.text;
-                const rest = cut > 0 ? q.text.slice(cut + 1) : '';
-                return (
-                  <li key={q.text} className={`${q.card} border border-l-4 shadow-sm rounded-2xl p-5 flex items-start gap-4 text-slate-700 text-lg leading-relaxed transition-transform hover:-translate-y-0.5`}>
-                    <span className={`${q.icon} w-9 h-9 rounded-full flex items-center justify-center shrink-0 shadow-sm`} aria-hidden="true">✨</span>
-                    <span><strong className={`${q.accent} font-bold`}>{lead}</strong>{rest}</span>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <p className="text-lg md:text-xl text-slate-700 leading-relaxed">
-              ¡Si respondiste «sí» a cualquiera de estas preguntas, tengo excelentes noticias para vos! Estás a punto de descubrir <strong className="text-slate-900 font-bold">LA SOLUCIÓN MÁS SIMPLE Y PRÁCTICA PARA VENDER TODOS LOS DÍAS Y OBTENER LOS SIGUIENTES RESULTADOS.</strong> ⬇️
-            </p>
-
-            <img
-              src="/resultados.webp"
-              alt="Capturas de ventas: panel de ventas y notificaciones de pagos"
-              width={2453}
-              height={950}
-              loading="lazy"
-              className="w-full h-auto mt-10 drop-shadow-[0_20px_40px_rgba(15,23,42,0.15)]"
-            />
-            <p className="text-xs text-slate-500 mt-4">
-              Los resultados dependen de cada persona.
-            </p>
-          </div>
-
           <Link href="#pricing" className="bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 hover:scale-105 transition-all px-10 py-5 rounded-full font-bold tracking-wide text-lg shadow-[0_0_30px_rgba(59,130,246,0.3)] w-full sm:w-auto">
             QUIERO CREAR MI PRODUCTO DIGITAL
           </Link>
@@ -183,8 +145,8 @@ export default function Home() {
         {/* PAIN POINTS */}
         <section className="py-20 border-t border-slate-200">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-slate-900">
-              ¿Y SI ESO QUE SABÉS PUDIERA CONVERTIRSE EN INGRESOS?
+            <h2 className="section-title text-3xl md:text-5xl font-bold tracking-tight mb-6 text-slate-900">
+              ¿Y SI ESO QUE SABÉS PUDIERA CONVERTIRSE EN <span className="title-accent">INGRESOS</span>?
             </h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
               Quizás tenés conocimientos, experiencia, una habilidad o simplemente una idea que hace tiempo querés desarrollar. Pero no sabés:
@@ -213,12 +175,54 @@ export default function Home() {
           </div>
         </section>
 
+        {/* IDENTIFICACIÓN + RESULTADOS */}
+        <section className="py-20 border-t border-slate-200">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="section-title text-2xl md:text-4xl font-bold text-slate-900 leading-snug mb-12 tracking-tight">
+              🚀 Con IA, automatización y plantillas listas, <span className="title-accent">VAS A CONSTRUIR</span> tu primer negocio digital desde cero y comenzar a ganar como lo hacen los expertos.
+            </h2>
+
+            <ul className="space-y-4 mb-10 text-left">
+              {IDENTIFICATION_QUESTIONS.map((q) => {
+                // Separa la primera frase (hasta la coma) para resaltarla en color.
+                const cut = q.text.indexOf(',');
+                const lead = cut > 0 ? q.text.slice(0, cut + 1) : q.text;
+                const rest = cut > 0 ? q.text.slice(cut + 1) : '';
+                return (
+                  <li key={q.text} className={`${q.card} border border-l-4 shadow-sm rounded-2xl p-5 flex items-start gap-4 text-slate-700 text-lg leading-relaxed transition-transform hover:-translate-y-0.5`}>
+                    <span className={`${q.icon} w-9 h-9 rounded-full flex items-center justify-center shrink-0 shadow-sm`} aria-hidden="true">✨</span>
+                    <span><strong className={`${q.accent} font-bold`}>{lead}</strong>{rest}</span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <p className="text-lg md:text-xl text-slate-700 leading-relaxed">
+              ¡Si respondiste «sí» a cualquiera de estas preguntas, tengo excelentes noticias para vos! Estás a punto de descubrir <strong className="text-slate-900 font-bold">LA SOLUCIÓN MÁS SIMPLE Y PRÁCTICA PARA VENDER TODOS LOS DÍAS Y OBTENER LOS SIGUIENTES RESULTADOS.</strong> ⬇️
+            </p>
+          </div>
+
+          <div className="mt-12 -mx-6 xl:-mx-28 text-center">
+            <img
+              src="/resultados.webp"
+              alt="Capturas de ventas: panel de ventas y notificaciones de pagos"
+              width={2453}
+              height={950}
+              loading="lazy"
+              className="w-full h-auto drop-shadow-[0_20px_40px_rgba(15,23,42,0.15)]"
+            />
+            <p className="text-xs text-slate-500 mt-4">
+              Los resultados dependen de cada persona.
+            </p>
+          </div>
+        </section>
+
         {/* TESTIMONIOS */}
         <section id="testimonios" aria-labelledby="testimonios-titulo" className="py-20 border-t border-slate-200">
           <div className="text-center mb-12">
             <p className="text-sm font-semibold text-blue-700 uppercase tracking-widest mb-3">Testimonios</p>
-            <h2 id="testimonios-titulo" className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
-              Lo que dicen quienes ya lo leyeron
+            <h2 id="testimonios-titulo" className="section-title text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
+              Lo que dicen quienes <span className="title-accent">ya lo leyeron</span>
             </h2>
           </div>
 
@@ -257,8 +261,8 @@ export default function Home() {
 
         {/* MODULES */}
         <section id="modulos" className="py-20 border-t border-slate-200">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center mb-16 text-slate-900">
-            ¿QUÉ VAS A APRENDER?
+          <h2 className="section-title text-3xl md:text-5xl font-bold tracking-tight text-center mb-16 text-slate-900">
+            ¿QUÉ VAS A <span className="title-accent">APRENDER</span>?
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -285,7 +289,7 @@ export default function Home() {
         <section id="bonos" className="py-20 border-t border-slate-200 relative">
           <div className="absolute inset-0 bg-gradient-to-b from-purple-100/70 to-transparent"></div>
           <div className="text-center mb-16 relative z-10">
-            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-4">PERO ESTO NO ES TODO…</h2>
+            <h2 className="section-title text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-6">PERO ESTO <span className="title-accent">NO ES TODO…</span></h2>
             <p className="text-xl text-slate-700 max-w-2xl mx-auto">
               Al adquirir «De la Idea a los Ingresos», recibís <strong className="text-purple-700">4 bonos extra de regalo</strong>.
             </p>
@@ -449,7 +453,7 @@ export default function Home() {
 
         {/* FAQ */}
         <section id="faq" className="py-20 border-t border-slate-200">
-          <h2 className="text-3xl font-bold text-center text-slate-900 mb-12">Preguntas Frecuentes</h2>
+          <h2 className="section-title text-3xl md:text-4xl font-bold tracking-tight text-center text-slate-900 mb-12">Preguntas <span className="title-accent">Frecuentes</span></h2>
           <div className="max-w-3xl mx-auto space-y-6">
             {[
               { q: '¿Necesito tener un ebook ya creado para aprovechar esta guía?', a: 'No. Te enseño desde cero cómo planificar, escribir, diseñar y publicar tu ebook, aunque no tengas ninguna experiencia previa.' },

@@ -3,3 +3,22 @@
 html, body {
   scroll-behavior: smooth;
 }
+
+/* Subtítulos de sección: barra azul debajo, centrada. */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  margin: 1.25rem auto 0;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #1d4ed8, #60a5fa);
+}
+
+/* Palabras destacadas dentro de un subtítulo: degradé azul. */
+.title-accent {
+  background: linear-gradient(to right, #1d4ed8, #3b82f6, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
