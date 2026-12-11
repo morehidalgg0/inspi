@@ -22,10 +22,30 @@ const TESTIMONIALS = [
 
 /** Preguntas de identificación debajo del mockup del hero. */
 const IDENTIFICATION_QUESTIONS = [
-  '¿Tenés un ebook o querés crear uno, pero no sabés cómo venderlo ni por dónde empezar?',
-  '¿Estás cansada/o de ver cursos que te dan vueltas y querés una guía práctica, clara y directa que puedas aplicar hoy mismo?',
-  '¿Te agota la sensación de que, a pesar de todos tus esfuerzos, no estás viviendo la vida que soñabas para vos?',
-  '¿Querés lanzar tu tienda digital, automatizar tus ventas y vender tu ebook 24/7 sin depender de Instagram o WhatsApp?',
+  {
+    text: '¿Tenés un ebook o querés crear uno, pero no sabés cómo venderlo ni por dónde empezar?',
+    card: 'bg-gradient-to-r from-pink-50 to-white border-pink-200 border-l-pink-500',
+    icon: 'bg-pink-500',
+    accent: 'text-pink-700',
+  },
+  {
+    text: '¿Estás cansada/o de ver cursos que te dan vueltas y querés una guía práctica, clara y directa que puedas aplicar hoy mismo?',
+    card: 'bg-gradient-to-r from-purple-50 to-white border-purple-200 border-l-purple-500',
+    icon: 'bg-purple-500',
+    accent: 'text-purple-700',
+  },
+  {
+    text: '¿Te agota la sensación de que, a pesar de todos tus esfuerzos, no estás viviendo la vida que soñabas para vos?',
+    card: 'bg-gradient-to-r from-blue-50 to-white border-blue-200 border-l-blue-500',
+    icon: 'bg-blue-500',
+    accent: 'text-blue-700',
+  },
+  {
+    text: '¿Querés lanzar tu tienda digital, automatizar tus ventas y vender tu ebook 24/7 sin depender de Instagram o WhatsApp?',
+    card: 'bg-gradient-to-r from-emerald-50 to-white border-emerald-200 border-l-emerald-500',
+    icon: 'bg-emerald-500',
+    accent: 'text-emerald-700',
+  },
 ];
 
 export default function Home() {
@@ -124,12 +144,18 @@ export default function Home() {
             </p>
 
             <ul className="space-y-4 mb-10 text-left">
-              {IDENTIFICATION_QUESTIONS.map((q) => (
-                <li key={q} className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 flex gap-3 text-slate-700 text-lg leading-relaxed">
-                  <span aria-hidden="true">✨</span>
-                  <span>{q}</span>
-                </li>
-              ))}
+              {IDENTIFICATION_QUESTIONS.map((q) => {
+                // Separa la primera frase (hasta la coma) para resaltarla en color.
+                const cut = q.text.indexOf(',');
+                const lead = cut > 0 ? q.text.slice(0, cut + 1) : q.text;
+                const rest = cut > 0 ? q.text.slice(cut + 1) : '';
+                return (
+                  <li key={q.text} className={`${q.card} border border-l-4 shadow-sm rounded-2xl p-5 flex items-start gap-4 text-slate-700 text-lg leading-relaxed transition-transform hover:-translate-y-0.5`}>
+                    <span className={`${q.icon} w-9 h-9 rounded-full flex items-center justify-center shrink-0 shadow-sm`} aria-hidden="true">✨</span>
+                    <span><strong className={`${q.accent} font-bold`}>{lead}</strong>{rest}</span>
+                  </li>
+                );
+              })}
             </ul>
 
             <p className="text-lg md:text-xl text-slate-700 leading-relaxed">
