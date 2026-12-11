@@ -22,8 +22,8 @@ export default async function SuccessPage({
         <h1 className="text-3xl font-bold text-white mb-4">¡Pago aprobado!</h1>
         <p className="text-zinc-400 leading-relaxed mb-8">
           Ya tenés acceso a <span className="text-white font-semibold">De la Idea a los Ingresos + 4 Bonos</span>. Te
-          enviamos el ebook y los bonuses al correo con el que compraste. Si no lo ves en los próximos minutos, revisá
-          la carpeta de spam.
+          enviamos el ebook, los bonos y el acceso a la comunidad de Telegram al correo con el que compraste. Si no lo
+          ves en los próximos minutos, revisá spam o promociones.
         </p>
 
         {paymentId && (

@@ -1,5 +1,4 @@
 "use client";
-import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { flushPixel, trackInitiateCheckout } from './lib/meta-pixel';
@@ -122,7 +121,7 @@ export default function Home() {
             </div>
           </div>
 
-          <p className="text-xl font-medium text-slate-900 mb-8">Solo necesitás una idea y saber cómo transformarla en algo que otras personas quieran comprar <span className="text-blue-600 underline decoration-wavy underline-offset-4">Y OBTENER ESTOS RESULTADOS.</span></p>
+          <p className="text-xl font-medium text-slate-900 mb-8">Solo necesitás una idea y saber cómo transformarla en algo que otras personas <span className="text-blue-600 underline decoration-wavy underline-offset-4">quieran comprar</span>.</p>
           
           {/* Main Book Mockup */}
           <div className="relative mb-12 group w-full max-w-4xl mx-auto flex justify-center">
@@ -169,6 +168,12 @@ export default function Home() {
           <p className="text-center text-xs text-slate-500 mt-6">
             Mensajes reales de compradores, compartidos con su permiso. Los resultados dependen de cada persona.
           </p>
+
+          <div className="text-center mt-10">
+            <Link href="#pricing" className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 transition-all px-8 py-4 rounded-full font-bold tracking-wide shadow-[0_0_30px_rgba(59,130,246,0.3)]">
+              QUIERO EL PACK POR ${formatPrice(PRODUCT.unitPrice)} ARS
+            </Link>
+          </div>
         </section>
 
         {/* PAIN POINTS */}
@@ -351,7 +356,7 @@ export default function Home() {
             </div>
 
             {/* CTA Box */}
-            <div className="flex-1 bg-gradient-to-b from-blue-300 to-purple-300 p-1 rounded-2xl shadow-[0_20px_50px_rgba(59,130,246,0.18)] relative overflow-hidden">
+            <div className="order-first md:order-none flex-1 bg-gradient-to-b from-blue-300 to-purple-300 p-1 rounded-2xl shadow-[0_20px_50px_rgba(59,130,246,0.18)] relative overflow-hidden">
               <div className="bg-white h-full rounded-xl p-8 flex flex-col items-center text-center border border-blue-500/30">
                 <h3 className="text-xl font-bold text-slate-900 mb-2">Pack completo</h3>
                 <p className="text-blue-600 font-medium mb-6">Ebook «De la Idea a los Ingresos» + 4 bonos</p>
@@ -403,7 +408,7 @@ export default function Home() {
             {[
               { q: '¿Necesito tener un ebook ya creado para aprovechar esta guía?', a: 'No. Te enseño desde cero cómo planificar, escribir, diseñar y publicar tu ebook, aunque no tengas ninguna experiencia previa.' },
               { q: '¿Qué herramientas necesito para crear mi ebook?', a: 'Solo necesitás una computadora o celular con acceso a internet. En la guía te muestro herramientas gratuitas y fáciles de usar, como Canva o Google Docs.' },
-              { q: '¿Cómo se entrega el ebook al cliente después de la compra?', a: 'Te enseño a automatizar la entrega del archivo digital para que el cliente lo reciba al instante después del pago, sin que tengas que intervenir manualmente.' },
+              { q: '¿La guía me enseña a entregarles el ebook a mis clientes?', a: 'Sí. Te enseño a automatizar la entrega para que tus clientes reciban el archivo apenas pagan, sin que tengas que mandarlo a mano.' },
               { q: '¿Necesito experiencia previa en ventas?', a: '¡No! Este ebook está diseñado para principiantes. Te lleva paso a paso desde lo más básico hasta estrategias listas para aplicar hoy mismo.' },
               { q: '¿Cuánto tiempo tengo acceso al ebook y los bonos?', a: '¡Acceso de por vida! Vas a poder leerlo desde cualquier dispositivo, cuando quieras.' },
               { q: '¿Cómo recibo el ebook y los bonos?', a: 'Apenas se aprueba el pago te llega un mail con el link de descarga y el acceso a la comunidad de Telegram. Si no lo ves, revisá spam o promociones.' },
@@ -423,7 +428,13 @@ export default function Home() {
           <div className="max-w-2xl mx-auto space-y-4">
             <p className="font-bold text-slate-900">⚖️ Términos de Uso</p>
             <p>De la idea a los ingresos es un ebook digital de uso personal e intransferible. Tenés {PRODUCT.guaranteeDays} días de garantía de devolución desde la compra. Está prohibida la copia, distribución o reventa del material.</p>
-            <p>📩 Para cualquier consulta o soporte: niikoob96@gmail.com</p>
+            <p>📩 Para cualquier consulta o soporte: <a href="mailto:niikoob96@gmail.com" className="underline hover:text-slate-900">niikoob96@gmail.com</a></p>
+            <p>
+              <a href="mailto:niikoob96@gmail.com?subject=Bot%C3%B3n%20de%20arrepentimiento%20-%20De%20la%20Idea%20a%20los%20Ingresos" className="underline font-medium hover:text-slate-900">
+                Botón de arrepentimiento
+              </a>{' '}
+              · Podés cancelar tu compra dentro de los {PRODUCT.guaranteeDays} días.
+            </p>
             <p className="pt-8 opacity-50">&copy; 2026 De la Idea a los Ingresos. Todos los derechos reservados.</p>
           </div>
         </footer>

@@ -17,7 +17,7 @@ export const PRODUCT = {
   /** Suma de los valores de la tabla de la landing (ebook + 4 bonos). */
   packValue: 85000,
   /** Días de garantía de devolución. Se muestran en la landing y en el FAQ. */
-  guaranteeDays: 7,
+  guaranteeDays: 10,
 } as const;
 
 /** 19900 -> "19.900". Manual para que servidor y navegador rendericen igual. */
