@@ -9,11 +9,15 @@ export const PRODUCT = {
   id: 'ebook-idea-ingresos',
   title: 'De la Idea a los Ingresos + 4 Bonos',
   description:
-    'Ebook digital con 4 bonos: páginas de venta editables, 100 prompts de ChatGPT, Mapa de Propósito y comunidad privada.',
+    'Ebook digital con 4 bonos: páginas de venta editables, 100 prompts de ChatGPT, Mapa de Propósito y comunidad privada en Telegram.',
   quantity: 1,
   unitPrice: 19900,
   currencyId: 'ARS',
   statementDescriptor: 'DE LA IDEA A INGRESOS', // maximo 22 caracteres en MP
+  /** Suma de los valores de la tabla de la landing (ebook + 4 bonos). */
+  packValue: 85000,
+  /** Días de garantía de devolución. Se muestran en la landing y en el FAQ. */
+  guaranteeDays: 7,
 } as const;
 
 /** 19900 -> "19.900". Manual para que servidor y navegador rendericen igual. */

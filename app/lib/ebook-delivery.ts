@@ -23,6 +23,20 @@ export async function sendEbookEmail({ email, paymentId }: DeliveryParams): Prom
   const downloadUrl = process.env.EBOOK_DOWNLOAD_URL;
   if (!downloadUrl) throw new EbookDeliveryError('Falta EBOOK_DOWNLOAD_URL.');
 
+  // Opcional: link de invitación al grupo de Telegram (bono 4). Si no está
+  // cargado, el mail sale igual, sin el botón.
+  const telegramUrl = process.env.TELEGRAM_INVITE_URL;
+  const telegramBlock = telegramUrl
+    ? `
+          <p style="margin: 28px 0;">
+            <a href="${telegramUrl}"
+               style="display: inline-block; background: #229ED9; color: #ffffff; font-weight: bold;
+                      text-decoration: none; padding: 14px 32px; border-radius: 8px;">
+              Sumarme a la comunidad en Telegram
+            </a>
+          </p>`
+    : '';
+
   const resend = new Resend(apiKey);
 
   const { data, error } = await resend.emails.send(
@@ -48,8 +62,8 @@ export async function sendEbookEmail({ email, paymentId }: DeliveryParams): Prom
           </p>
           <p style="color: #4a4a4a; font-size: 16px; line-height: 1.6;">
             Incluye tus 4 bonos: páginas de venta editables, 100 prompts de ChatGPT,
-            Mapa de Propósito y la comunidad privada.
-          </p>
+            Mapa de Propósito y la comunidad privada en Telegram.
+          </p>${telegramBlock}
           <p style="color: #4a4a4a; font-size: 16px; line-height: 1.6;">
             Si tenés cualquier duda, respondé a este email.
           </p>
