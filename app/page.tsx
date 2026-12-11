@@ -72,7 +72,7 @@ export default function Home() {
       <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-white/80 border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2 font-bold text-lg tracking-tight">
-            <div className="w-6 h-6 bg-gradient-to-br from-blue-500 to-purple-600 rounded flex items-center justify-center text-white text-xs">
+            <div className="w-6 h-6 bg-gradient-to-br from-pink-400 to-pink-600 rounded flex items-center justify-center text-white text-xs">
               <i className="fa-solid fa-bolt"></i>
             </div>
             De la Idea a los Ingresos
