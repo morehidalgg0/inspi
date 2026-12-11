@@ -1,6 +1,7 @@
 import { PRODUCT } from "./product";
 
-export const META_PIXEL_ID = "1815305999642461";
+// Pixel «NUEVOPIXELIDEA» (creado 2026-12-11, exclusivo de esta landing).
+export const META_PIXEL_ID = "2792717187791955";
 
 export const META_PRODUCT = {
   value: PRODUCT.unitPrice,

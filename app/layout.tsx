@@ -11,6 +11,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "De la Idea a los Ingresos",
   description: "Convertí una idea en tu propio producto digital y aprendé a venderlo.",
+  // Verificación del dominio en el Business de Meta (Seguridad de la marca -> Dominios).
+  other: {
+    "facebook-domain-verification": "hvcxx6s8urcfbtg0dw242lvq898i8e",
+  },
 };
 
 export default function RootLayout({
