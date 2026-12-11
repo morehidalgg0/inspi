@@ -20,6 +20,14 @@ const TESTIMONIALS = [
   },
 ];
 
+/** Preguntas de identificación debajo del mockup del hero. */
+const IDENTIFICATION_QUESTIONS = [
+  '¿Tenés un ebook o querés crear uno, pero no sabés cómo venderlo ni por dónde empezar?',
+  '¿Estás cansada/o de ver cursos que te dan vueltas y querés una guía práctica, clara y directa que puedas aplicar hoy mismo?',
+  '¿Te agota la sensación de que, a pesar de todos tus esfuerzos, no estás viviendo la vida que soñabas para vos?',
+  '¿Querés lanzar tu tienda digital, automatizar tus ventas y vender tu ebook 24/7 sin depender de Instagram o WhatsApp?',
+];
+
 export default function Home() {
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState('');
@@ -107,6 +115,26 @@ export default function Home() {
           <div className="relative mb-16 group w-full max-w-4xl mx-auto flex justify-center">
             <div className="absolute inset-0 bg-gradient-to-r from-blue-400/25 to-purple-400/25 blur-[80px] rounded-full"></div>
             <img src="/hero_bundle.webp" alt="Pack Completo Ebook + Bonos" className="relative z-10 w-full drop-shadow-[0_20px_40px_rgba(15,23,42,0.18)] transition-transform duration-700 hover:scale-105" />
+          </div>
+
+          {/* IDENTIFICACIÓN */}
+          <div className="w-full max-w-3xl mx-auto mb-16">
+            <p className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-10">
+              🚀 Con IA, automatización y plantillas listas, <span className="text-blue-600">VAS A CONSTRUIR</span> tu primer negocio digital desde cero y comenzar a ganar como lo hacen los expertos.
+            </p>
+
+            <ul className="space-y-4 mb-10 text-left">
+              {IDENTIFICATION_QUESTIONS.map((q) => (
+                <li key={q} className="bg-white border border-slate-200 shadow-sm rounded-xl p-5 flex gap-3 text-slate-700 text-lg leading-relaxed">
+                  <span aria-hidden="true">✨</span>
+                  <span>{q}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="text-lg md:text-xl text-slate-700 leading-relaxed">
+              ¡Si respondiste «sí» a cualquiera de estas preguntas, tengo excelentes noticias para vos! Estás a punto de descubrir <strong className="text-slate-900 font-bold">LA SOLUCIÓN MÁS SIMPLE Y PRÁCTICA PARA VENDER TODOS LOS DÍAS Y OBTENER LOS SIGUIENTES RESULTADOS.</strong> ⬇️
+            </p>
           </div>
 
           <Link href="#pricing" className="bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 hover:scale-105 transition-all px-10 py-5 rounded-full font-bold tracking-wide text-lg shadow-[0_0_30px_rgba(59,130,246,0.3)] w-full sm:w-auto">
