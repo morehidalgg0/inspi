@@ -50,6 +50,17 @@ export default function Home() {
   // así que la fecha del servidor quedaría congelada.
   const [launchActive, setLaunchActive] = useState(false);
   const [showStickyBar, setShowStickyBar] = useState(false);
+  // Ventana de compra rápida que abre el botón del hero.
+  const [buyModalOpen, setBuyModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!buyModalOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setBuyModalOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [buyModalOpen]);
 
   useEffect(() => {
     setLaunchActive(isLaunchPriceActive());
@@ -167,9 +178,15 @@ export default function Home() {
             <img src="/hero_bundle.webp" alt="Pack Completo Ebook + Bonos" className="relative z-10 w-full drop-shadow-[0_20px_40px_rgba(15,23,42,0.18)] transition-transform duration-700 hover:scale-105" />
           </div>
 
-          <Link href="#pricing" className="bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 hover:scale-105 transition-all px-10 py-5 rounded-full font-bold tracking-wide text-lg shadow-[0_0_30px_rgba(59,130,246,0.3)] w-full sm:w-auto">
+          <button
+            type="button"
+            onClick={() => {
+              setCheckoutError('');
+              setBuyModalOpen(true);
+            }}
+            className="bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 hover:scale-105 transition-all px-10 py-5 rounded-full font-bold tracking-wide text-lg shadow-[0_0_30px_rgba(59,130,246,0.3)] w-full sm:w-auto">
             QUIERO CREAR MI PRODUCTO DIGITAL
-          </Link>
+          </button>
         </section>
 
         {/* PAIN POINTS */}
@@ -548,6 +565,80 @@ export default function Home() {
         </footer>
 
       </main>
+
+      {/* VENTANA DE COMPRA RÁPIDA (botón del hero) */}
+      {buyModalOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm p-0 sm:p-4"
+          onClick={() => setBuyModalOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="compra-rapida-titulo"
+            className="relative w-full sm:max-w-md bg-white rounded-t-2xl sm:rounded-2xl p-6 sm:p-8 text-center shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setBuyModalOpen(false)}
+              aria-label="Cerrar"
+              className="absolute top-3 right-4 text-2xl text-slate-400 hover:text-slate-700"
+            >
+              ×
+            </button>
+
+            <h3 id="compra-rapida-titulo" className="text-xl font-bold text-slate-900 mb-1">Pack completo</h3>
+            <p className="text-blue-600 font-medium text-sm mb-4">Ebook «De la Idea a los Ingresos» + 4 bonos</p>
+            <p className="text-slate-500 line-through text-sm">${formatPrice(PRODUCT.packValue)} ARS</p>
+            <p className="text-5xl font-black text-slate-900 tracking-tighter">${formatPrice(PRODUCT.unitPrice)} <span className="text-lg font-bold">ARS</span></p>
+            <p className="text-sm text-slate-600 mb-1">Pago único · Sin suscripciones</p>
+            {launchActive && (
+              <p className="text-sm font-semibold text-amber-700">⏳ Precio de lanzamiento hasta el {PRODUCT.launchPriceLabel}</p>
+            )}
+
+            <form
+              className="mt-5"
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleCheckout();
+              }}
+            >
+              <label htmlFor="email-compra-rapida" className="block text-left text-sm font-medium text-slate-700 mb-1">
+                ¿A qué email te mandamos el ebook?
+              </label>
+              <input
+                id="email-compra-rapida"
+                type="email"
+                autoComplete="email"
+                inputMode="email"
+                autoFocus
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="tuemail@ejemplo.com"
+                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 mb-3 focus:outline-none focus:border-blue-500 transition"
+              />
+              <button
+                type="submit"
+                disabled={checkoutLoading}
+                className="bg-green-500 hover:bg-green-400 disabled:bg-slate-300 disabled:text-slate-500 text-black w-full py-4 rounded-xl font-extrabold text-lg shadow-[0_10px_30px_rgba(34,197,94,0.35)] transition-all"
+              >
+                {checkoutLoading ? 'REDIRIGIENDO…' : 'IR AL PAGO'}
+              </button>
+            </form>
+
+            {checkoutError && (
+              <p role="alert" className="mt-3 text-sm text-red-600 font-medium">{checkoutError}</p>
+            )}
+
+            <div className="mt-4 flex flex-col gap-1.5 text-xs text-slate-600 font-medium">
+              <div className="flex items-center justify-center gap-2"><i className="fa-solid fa-lock text-green-600" aria-hidden="true"></i> Pago seguro con Mercado Pago</div>
+              <div className="flex items-center justify-center gap-2"><i className="fa-regular fa-envelope text-blue-600" aria-hidden="true"></i> Descarga inmediata por mail</div>
+              <div className="flex items-center justify-center gap-2"><i className="fa-solid fa-shield-halved text-purple-600" aria-hidden="true"></i> Garantía de {PRODUCT.guaranteeDays} días</div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* BARRA DE COMPRA FIJA (solo celular) */}
       <div
