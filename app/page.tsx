@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { flushPixel, trackInitiateCheckout, trackViewContent } from './lib/meta-pixel';
-import { PRODUCT, formatPrice } from './lib/product';
+import { PRODUCT, formatPrice, isLaunchPriceActive } from './lib/product';
 
 /** Mensajes de compradores del ebook, textuales, publicados con su permiso. */
 const TESTIMONIALS = [
@@ -35,13 +35,7 @@ const IDENTIFICATION_QUESTIONS = [
     accent: 'text-blue-700',
   },
   {
-    text: '¿Te agota la sensación de que, a pesar de todos tus esfuerzos, no estás viviendo la vida que soñabas para vos?',
-    card: 'bg-gradient-to-r from-blue-50 to-white border-blue-200 border-l-blue-500',
-    icon: 'bg-blue-500',
-    accent: 'text-blue-700',
-  },
-  {
-    text: '¿Querés lanzar tu tienda digital, automatizar tus ventas y vender tu ebook 24/7 sin depender de Instagram o WhatsApp?',
+    text: '¿Querés lanzar tu tienda digital, automatizar la entrega y que tu ebook esté disponible 24/7 sin depender de Instagram o WhatsApp?',
     card: 'bg-gradient-to-r from-blue-50 to-white border-blue-200 border-l-blue-500',
     icon: 'bg-blue-500',
     accent: 'text-blue-700',
@@ -52,6 +46,37 @@ export default function Home() {
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState('');
   const [email, setEmail] = useState('');
+  // Se calcula en el navegador: la página se genera una sola vez al publicar,
+  // así que la fecha del servidor quedaría congelada.
+  const [launchActive, setLaunchActive] = useState(false);
+  const [showStickyBar, setShowStickyBar] = useState(false);
+
+  useEffect(() => {
+    setLaunchActive(isLaunchPriceActive());
+  }, []);
+
+  // Barra de compra en celular: aparece al pasar el hero y se esconde
+  // mientras se ve la caja de compra o el CTA final, para no taparlos.
+  useEffect(() => {
+    const hero = document.getElementById('hero');
+    const targets = ['pricing', 'cta-final']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (!hero) return;
+
+    const visible = new Map<Element, boolean>();
+    const update = () => {
+      const heroVisible = visible.get(hero) ?? true;
+      const buyBoxVisible = targets.some((t) => visible.get(t));
+      setShowStickyBar(!heroVisible && !buyBoxVisible);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => visible.set(e.target, e.isIntersecting));
+      update();
+    });
+    [hero, ...targets].forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   // ViewContent en cada visita a la landing: Meta lo usa para aprender quién mira el producto.
   useEffect(() => {
@@ -101,16 +126,16 @@ export default function Home() {
            style={{ background: 'radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(255,255,255,0) 60%)' }}>
       </div>
 
-      <main className="pt-6 lg:pt-10 pb-20 px-6 max-w-5xl mx-auto z-10 relative">
+      <main className="pt-6 lg:pt-10 pb-28 md:pb-20 px-6 max-w-5xl mx-auto z-10 relative">
         
         {/* HERO SECTION */}
-        <section className="flex flex-col items-center text-center mb-24">
+        <section id="hero" className="flex flex-col items-center text-center mb-16 md:mb-24">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-50 text-sm font-semibold text-blue-700 mb-6">
             <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
             DE LA IDEA A LOS INGRESOS
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-8 leading-[1.1]"
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 md:mb-8 leading-[1.1]"
               style={{ background: 'linear-gradient(180deg, #0F172A 0%, #475569 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             Convertí una idea en tu propio <br className="hidden md:block" /> 
             <span style={{ background: 'linear-gradient(to right, #3b82f6, #8b5cf6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
@@ -118,11 +143,11 @@ export default function Home() {
             </span> y aprendé a venderlo
           </h1>
           
-          <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+          <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-8 md:mb-12 font-light leading-relaxed">
             Un sistema paso a paso para crear tu primer producto digital, publicarlo y <strong className="text-slate-900 font-medium">comenzar a generar ingresos</strong> con él.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-14 w-full max-w-3xl text-sm font-medium text-slate-700">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 mb-8 md:mb-14 w-full max-w-3xl text-sm font-medium text-slate-700">
             <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-4 flex items-center justify-center gap-2">
               <i className="fa-solid fa-check text-green-500"></i> No necesitás ser experto en tecnología.
             </div>
@@ -134,10 +159,10 @@ export default function Home() {
             </div>
           </div>
 
-          <p className="text-xl font-medium text-slate-900 mb-16">Solo necesitás una idea y saber cómo transformarla en algo que otras personas quieran comprar.</p>
+          <p className="text-lg md:text-xl font-medium text-slate-900 mb-8 md:mb-16">Solo necesitás una idea y saber cómo transformarla en algo que otras personas quieran comprar.</p>
           
           {/* Main Book Mockup */}
-          <div className="relative mb-16 group w-full max-w-4xl mx-auto flex justify-center">
+          <div className="relative mb-8 md:mb-16 group w-full max-w-4xl mx-auto flex justify-center">
             <div className="absolute inset-0 bg-gradient-to-r from-blue-400/25 to-purple-400/25 blur-[80px] rounded-full"></div>
             <img src="/hero_bundle.webp" alt="Pack Completo Ebook + Bonos" className="relative z-10 w-full drop-shadow-[0_20px_40px_rgba(15,23,42,0.18)] transition-transform duration-700 hover:scale-105" />
           </div>
@@ -160,7 +185,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="space-y-4 bg-white shadow-sm p-8 rounded-2xl border border-slate-200">
-              {['Por dónde empezar.', 'Qué producto crear.', 'Cómo estructurarlo.', 'Cómo diseñarlo.', 'Cómo venderlo.', 'Cómo conseguir compradores.', 'Cómo automatizar el proceso.'].map((punto, i) => (
+              {['Por dónde empezar.', 'Qué producto crear.', 'Cómo diseñarlo.', 'Cómo venderlo.', 'Cómo conseguir compradores.'].map((punto, i) => (
                 <div key={i} className="flex items-center gap-4 text-slate-700 font-medium text-lg">
                   <div className="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center shrink-0">
                     <i className="fa-solid fa-xmark text-red-500"></i>
@@ -184,7 +209,7 @@ export default function Home() {
         <section className="py-20 border-t border-slate-200">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="section-title text-2xl md:text-4xl font-bold text-slate-900 leading-snug mb-12 tracking-tight">
-              🚀 Con IA, automatización y plantillas listas, <span className="title-accent">VAS A CONSTRUIR</span> tu primer negocio digital desde cero y comenzar a ganar como lo hacen los expertos.
+              🚀 Con IA, automatización y plantillas listas, <span className="title-accent">VAS A CONSTRUIR</span> tu primer producto digital desde cero, con el mismo sistema que usan quienes ya venden PDFs.
             </h2>
 
             <ul className="space-y-4 mb-10 text-left">
@@ -203,7 +228,7 @@ export default function Home() {
             </ul>
 
             <p className="text-lg md:text-xl text-slate-700 leading-relaxed">
-              ¡Si respondiste «sí» a cualquiera de estas preguntas, tengo excelentes noticias para vos! Estás a punto de descubrir <strong className="text-slate-900 font-bold">LA SOLUCIÓN MÁS SIMPLE Y PRÁCTICA PARA VENDER TODOS LOS DÍAS Y OBTENER LOS SIGUIENTES RESULTADOS.</strong> ⬇️
+              ¡Si respondiste «sí» a cualquiera de estas preguntas, tengo excelentes noticias para vos! Estás a punto de descubrir <strong className="text-slate-900 font-bold">LA FORMA MÁS SIMPLE Y PRÁCTICA DE CREAR TU PRODUCTO Y DEJARLO VENDIÉNDOSE.</strong> ⬇️
             </p>
           </div>
 
@@ -400,8 +425,8 @@ export default function Home() {
                   <span className="line-through">${formatPrice(PRODUCT.packValue)} ARS</span>
                 </div>
                 <div className="flex justify-between text-slate-900 font-bold text-xl">
-                  <span>Hoy</span>
-                  <span>${formatPrice(PRODUCT.unitPrice)} ARS</span>
+                  <span>{launchActive ? `Precio de lanzamiento (hasta el ${PRODUCT.launchPriceLabel})` : 'Hoy'}</span>
+                  <span className="shrink-0">${formatPrice(PRODUCT.unitPrice)} ARS</span>
                 </div>
                 <div className="flex justify-between text-green-600 font-bold">
                   <span>Te ahorrás</span>
@@ -413,6 +438,11 @@ export default function Home() {
             {/* CTA Box */}
             <div className="order-first md:order-none flex-1 bg-gradient-to-b from-blue-300 to-purple-300 p-1 rounded-2xl shadow-[0_20px_50px_rgba(59,130,246,0.18)] relative overflow-hidden">
               <div className="bg-white h-full rounded-xl p-8 flex flex-col items-center text-center border border-blue-500/30">
+                {launchActive && (
+                  <div className="mb-4 inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold px-4 py-1.5 rounded-full">
+                    <span aria-hidden="true">⏳</span> Precio de lanzamiento hasta el {PRODUCT.launchPriceLabel}
+                  </div>
+                )}
                 <h3 className="text-xl font-bold text-slate-900 mb-2">Pack completo</h3>
                 <p className="text-blue-600 font-medium mb-6">Ebook «De la Idea a los Ingresos» + 4 bonos</p>
 
@@ -464,7 +494,7 @@ export default function Home() {
               { q: '¿Necesito tener un ebook ya creado para aprovechar esta guía?', a: 'No. Te enseño desde cero cómo planificar, escribir, diseñar y publicar tu ebook, aunque no tengas ninguna experiencia previa.' },
               { q: '¿Qué herramientas necesito para crear mi ebook?', a: 'Solo necesitás una computadora o celular con acceso a internet. En la guía te muestro herramientas gratuitas y fáciles de usar, como Canva o Google Docs.' },
               { q: '¿La guía me enseña a entregarles el ebook a mis clientes?', a: 'Sí. Te enseño a automatizar la entrega para que tus clientes reciban el archivo apenas pagan, sin que tengas que mandarlo a mano.' },
-              { q: '¿Necesito experiencia previa en ventas?', a: '¡No! Este ebook está diseñado para principiantes. Te lleva paso a paso desde lo más básico hasta estrategias listas para aplicar hoy mismo.' },
+              { q: '¿Necesito experiencia previa en ventas?', a: '¡No! Este ebook está diseñado para principiantes. Te lleva paso a paso desde lo más básico hasta un sistema listo para aplicar.' },
               { q: '¿Cuánto tiempo tengo acceso al ebook y los bonos?', a: '¡Acceso de por vida! Vas a poder leerlo desde cualquier dispositivo, cuando quieras.' },
               { q: '¿Cómo recibo el ebook y los bonos?', a: 'Apenas se aprueba el pago te llega un mail con el link de descarga y el acceso a la comunidad de Telegram. Si no lo ves, revisá spam o promociones.' },
               { q: '¿Cómo pago?', a: 'Con Mercado Pago: tarjeta de crédito o débito, dinero en cuenta y los demás medios que te ofrezca. Es un pago único, sin suscripciones.' },
@@ -475,6 +505,29 @@ export default function Home() {
                 <p className="text-slate-600 text-sm leading-relaxed">{faq.a}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* CTA FINAL */}
+        <section id="cta-final" className="py-20 border-t border-slate-200">
+          <div className="max-w-2xl mx-auto text-center bg-white shadow-sm border border-slate-200 rounded-2xl p-8 md:p-12">
+            <h2 className="section-title text-3xl md:text-4xl font-bold tracking-tight text-slate-900 mb-6">
+              Tu idea puede ser <span className="title-accent">tu primer producto</span>
+            </h2>
+            <ul className="space-y-3 text-left max-w-md mx-auto mb-8 text-slate-700">
+              <li className="flex gap-3"><i className="fa-solid fa-check text-green-500 mt-1" aria-hidden="true"></i> Ebook «De la Idea a los Ingresos»</li>
+              <li className="flex gap-3"><i className="fa-solid fa-check text-green-500 mt-1" aria-hidden="true"></i> 4 bonos: páginas de venta editables, 100 prompts, Mapa de Propósito y comunidad en Telegram</li>
+              <li className="flex gap-3"><i className="fa-solid fa-check text-green-500 mt-1" aria-hidden="true"></i> Pago único con Mercado Pago, descarga inmediata por mail</li>
+              <li className="flex gap-3"><i className="fa-solid fa-check text-green-500 mt-1" aria-hidden="true"></i> Garantía de {PRODUCT.guaranteeDays} días</li>
+            </ul>
+            <p className="text-slate-500 line-through">${formatPrice(PRODUCT.packValue)} ARS</p>
+            <p className="text-5xl font-black text-slate-900 tracking-tighter mb-2">${formatPrice(PRODUCT.unitPrice)} <span className="text-xl font-bold">ARS</span></p>
+            {launchActive && (
+              <p className="text-sm font-semibold text-amber-700 mb-6">⏳ Precio de lanzamiento hasta el {PRODUCT.launchPriceLabel}</p>
+            )}
+            <Link href="#pricing" className="mt-4 inline-block w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black px-10 py-5 rounded-xl font-extrabold text-lg shadow-[0_10px_30px_rgba(34,197,94,0.35)] transition-all">
+              QUIERO EL PACK COMPLETO
+            </Link>
           </div>
         </section>
 
@@ -495,6 +548,29 @@ export default function Home() {
         </footer>
 
       </main>
+
+      {/* BARRA DE COMPRA FIJA (solo celular) */}
+      <div
+        aria-hidden={!showStickyBar}
+        className={`md:hidden fixed inset-x-0 bottom-0 z-50 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] px-4 py-3 transition-transform duration-300 ${showStickyBar ? 'translate-y-0' : 'translate-y-full'}`}
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div className="leading-tight">
+            <p className="text-xs text-slate-500">Ebook + 4 bonos</p>
+            <p className="text-lg font-black text-slate-900">${formatPrice(PRODUCT.unitPrice)} <span className="text-xs font-bold">ARS</span></p>
+            {launchActive && (
+              <p className="text-[11px] font-semibold text-amber-700">Lanzamiento hasta el {PRODUCT.launchPriceLabel}</p>
+            )}
+          </div>
+          <Link
+            href="#pricing"
+            tabIndex={showStickyBar ? 0 : -1}
+            className="shrink-0 bg-green-500 hover:bg-green-400 text-black px-5 py-3 rounded-xl font-extrabold text-sm shadow-[0_6px_18px_rgba(34,197,94,0.35)]"
+          >
+            QUIERO EL PACK
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

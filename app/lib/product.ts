@@ -18,7 +18,19 @@ export const PRODUCT = {
   packValue: 85000,
   /** Días de garantía de devolución. Se muestran en la landing y en el FAQ. */
   guaranteeDays: 10,
+  /**
+   * Último día del precio de lanzamiento (hora de Argentina). Después de esa
+   * fecha la landing deja de mostrar la urgencia sola: no queda una promesa
+   * vencida. Si extendés el lanzamiento, cambiá solo esta fecha.
+   */
+  launchPriceUntil: '2026-12-31T23:59:59-03:00',
+  launchPriceLabel: '31/12',
 } as const;
+
+/** true mientras dure el precio de lanzamiento. */
+export function isLaunchPriceActive(now: Date = new Date()): boolean {
+  return now.getTime() <= new Date(PRODUCT.launchPriceUntil).getTime();
+}
 
 /** 19900 -> "19.900". Manual para que servidor y navegador rendericen igual. */
 export function formatPrice(amount: number): string {
